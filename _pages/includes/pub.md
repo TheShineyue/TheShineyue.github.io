@@ -167,7 +167,7 @@
 </div>
 </div>
 
-- `ArXiv 2026` [Construction-Driven Injection: Linguistically-Grounded Edit-Based Code-Mixing Fingerprints for Large Language Models](https://arxiv.org/abs/2607.25633), Yongyi Cui<sup>\*</sup>, **Yue Li**<sup>\*</sup>, Tianbao Jiang, Xin Yi<sup>†</sup>
+- `AAAI 2027` [Construction-Driven Injection: Linguistically-Grounded Edit-Based Code-Mixing Fingerprints for Large Language Models](https://arxiv.org/abs/2607.25633), Yongyi Cui<sup>\*</sup>, **Yue Li**<sup>\*</sup>, Tianbao Jiang, Xin Yi<sup>†</sup>
 
 
 ## 📦 Others 
