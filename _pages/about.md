@@ -22,7 +22,7 @@ My name is Yue Li (李越). I am currently a master's student at the School of C
 
 In 2026, I completed a series of industry internships across Shanghai and Hangzhou. I began at the Shanghai Artificial Intelligence Laboratory on the Xuhui West Bund, where I enjoyed a comfortable, memorable, and truly wonderful few months with a supportive mentor and team. I then joined Ant Group in Hangzhou, where I was surrounded by a friendly team and a rich technical atmosphere. In early September 2026, I relocated to Ant Group's Lujiazui office in Shanghai, and closed this chapter at the end of the month.
 
-My research interests mainly lie in Model Post-Training (current focus) and Trustworthy AI. I have published 5+ papers <a href='https://scholar.google.com/citations?user=Tyk8UuwAAAAJ'><img src="https://img.shields.io/endpoint?url={{ url | url_encode }}&logo=Google%20Scholar&labelColor=f6f6f6&color=9cf&style=flat&label=citations"></a> at the top international AI conferences and journals such as ACL, KDD, KBS and ESWA. 
+My research interests mainly lie in Model Post-Training (current focus) and Trustworthy AI. I have published 5+ papers <a href='https://scholar.google.com/citations?user=Tyk8UuwAAAAJ'><img src="https://img.shields.io/endpoint?url={{ url | url_encode }}&logo=Google%20Scholar&labelColor=f6f6f6&color=9cf&style=flat&label=citations"></a> at the top international AI conferences and journals such as ACL, KDD, AAAI, KBS and ESWA. 
 
 # 🔥 News
 
