@@ -101,7 +101,7 @@ My research interests mainly lie in Model Post-Training (current focus) and Trus
     </div>
   </div>
   <div style="flex: 1;">
-    <strong>NetEase</strong>, Youdao Business Group | Beijing<br>
+    <strong>NetEase</strong>, Youdao Business Group Department | Beijing<br>
     <ul style="margin-top: 6px; margin-bottom: 0; padding-left: 20px;">
       <li style="margin-bottom: 2px;"><strong>Duration:</strong> November 2026 – Present</li>
       <!-- <li><strong>Mentor:</strong> TBD</li> -->
