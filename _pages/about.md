@@ -105,7 +105,7 @@ My research interests mainly lie in Model Post-Training (current focus) and Trus
     <ul style="margin-top: 6px; margin-bottom: 0; padding-left: 20px;">
       <li style="margin-bottom: 2px;"><strong>Duration:</strong> November 2026 – Present</li>
       <!-- <li><strong>Mentor:</strong> TBD</li> -->
-      <li style="margin-bottom: 2px;"><strong>Focus:</strong> Agent harness engineering.</li>
+      <li style="margin-bottom: 2px;"><strong>Focus:</strong> Translation-vertical post-training and harness recursive self-improvement.</li>
     </ul>
   </div>
 </div>
