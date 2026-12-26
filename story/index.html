@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>受保护的页面</title>
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:grid;place-items:center;min-height:100svh;padding:24px;background:#fff8ee;color:#40332f;font:16px/1.8 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background-image:radial-gradient(circle at 18% 18%,#ffe9d3 0,transparent 36%),radial-gradient(circle at 82% 80%,#f7ead7 0,transparent 40%)}
+main{width:min(100%,470px);background:#fffdf8;border:1px solid #eadfce;border-radius:20px;padding:42px 34px 38px;text-align:center;box-shadow:0 22px 60px #6b3d1b12}
+.lock{width:58px;height:58px;margin:0 auto 20px;display:grid;place-items:center;border-radius:50%;background:#f8e8d6;color:#a45435}
+.lock svg{width:27px;height:27px;display:block}
+h1{margin:0;color:#3d302b;font:600 25px/1.5 Georgia,"Songti SC","Noto Serif CJK SC",SimSun,serif;letter-spacing:.04em}
+p{margin:13px auto 0;max-width:31em;color:#836b5c;font-size:14px;line-height:1.9}
+main[data-state="error"] .lock{background:#f9e5df;color:#b34c34}
+@media(max-width:420px){main{padding:36px 24px 32px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<main id="card" role="main" aria-live="polite">
+<div class="lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"></rect><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"></path><path d="M12 14.5v2.5"></path></svg></div>
+<h1 id="title">正在打开…</h1>
+<p id="message">正在解密页面，请稍候。</p>
+</main>
+<script>
+(function(){
+'use strict';
+var card=document.getElementById('card'),title=document.getElementById('title'),message=document.getElementById('message');
+function show(t,m,isError){if(!card.isConnected)return;title.textContent=t;message.textContent=m;card.setAttribute('data-state',isError?'error':'ready');}
+var raw=location.hash.slice(1);
+if(!raw){show('需要完整的访问链接','请使用发给你的一整条链接，包含 # 后面的全部字符。');return;}
+if(raw.indexOf('k=')===0)raw=raw.slice(2);
+if(!/^[A-Za-z0-9_-]{43}$/.test(raw)){show('链接不完整或已失效','请确认链接末尾的 # 和后面的全部字符都已完整复制。',true);return;}
+if(!globalThis.crypto||!globalThis.crypto.subtle){show('当前浏览器无法解密','请使用较新版本的 Chrome、Edge、Safari 或 Firefox，并通过 HTTPS 打开。',true);return;}
+function decodeKey(text){
+var b=atob(text.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-text.length%4)%4));
+var out=new Uint8Array(b.length);
+for(var i=0;i<b.length;i++)out[i]=b.charCodeAt(i);
+return out;
+}
+(async function(){
+var keyBytes;
+try{
+keyBytes=decodeKey(raw);
+var magic=new TextEncoder().encode('LXM1');
+var key=await crypto.subtle.importKey('raw',keyBytes,{name:'AES-GCM'},false,['decrypt']);
+keyBytes.fill(0);
+var res=await fetch('payload.bin',{cache:'no-store',credentials:'omit'});
+if(!res.ok)throw new Error('payload HTTP '+res.status);
+var buf=new Uint8Array(await res.arrayBuffer());
+if(buf.length<32)throw new Error('payload too short');
+for(var i=0;i<magic.length;i++){if(buf[i]!==magic[i])throw new Error('payload format');}
+var iv=buf.slice(4,16),body=buf.slice(16),plain;
+try{plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:iv,additionalData:magic,tagLength:128},key,body);}
+catch(e){show('无法打开这个页面','访问密钥不正确，或者页面数据已更新。请向分享者确认你拿到的是最新、完整的链接。',true);return;}
+var html=new TextDecoder('utf-8',{fatal:true}).decode(plain);
+if(!/^<!doctype html>/i.test(html))throw new Error('decrypted format');
+document.open();document.write(html);document.close();
+}catch(e){
+if(keyBytes)keyBytes.fill(0);
+console.error(e);
+if(title.isConnected)show('页面数据加载失败','暂时无法读取加密内容，请检查网络后刷新重试。',true);
+}
+})();
+})();
+</script>
+</body>
+</html>
