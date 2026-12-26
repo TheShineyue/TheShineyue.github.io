@@ -49,9 +49,17 @@ keyBytes=decodeKey(raw);
 var magic=new TextEncoder().encode('LXM1');
 var key=await crypto.subtle.importKey('raw',keyBytes,{name:'AES-GCM'},false,['decrypt']);
 keyBytes.fill(0);
-var res=await fetch('payload.bin',{cache:'no-store',credentials:'omit'});
-if(!res.ok)throw new Error('payload HTTP '+res.status);
-var buf=new Uint8Array(await res.arrayBuffer());
+var PART_URLS=['payload-1.bin','payload-2.bin'];
+var partBuffers=await Promise.all(PART_URLS.map(function(url){
+return fetch(url,{cache:'no-store',credentials:'omit'}).then(function(res){
+if(!res.ok)throw new Error(url+' HTTP '+res.status);
+return res.arrayBuffer();
+});
+}));
+var total=0;
+for(var p=0;p<partBuffers.length;p++)total+=partBuffers[p].byteLength;
+var buf=new Uint8Array(total),offset=0;
+for(var p=0;p<partBuffers.length;p++){buf.set(new Uint8Array(partBuffers[p]),offset);offset+=partBuffers[p].byteLength;partBuffers[p]=null;}
 if(buf.length<32)throw new Error('payload too short');
 for(var i=0;i<magic.length;i++){if(buf[i]!==magic[i])throw new Error('payload format');}
 var iv=buf.slice(4,16),body=buf.slice(16),plain;
